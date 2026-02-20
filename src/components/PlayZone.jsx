@@ -59,9 +59,9 @@ const PlayZone = () => {
               
               {/* Game Preview Background */}
               <img 
-                src="https://dummyimage.com/1600x900/0b0b2a/ffffff&text=Funny+Tic+Tac+Toe" 
+                src="/game.png" 
                 alt="Funny Tic Tac Toe preview"
-                className="absolute inset-0 w-full h-full object-cover opacity-90 z-0"
+                className="absolute inset-0 w-full h-full object-contain opacity-100 z-0 bg-slate-950"
                 loading="lazy"
               />
               <div className="absolute inset-0 bg-gradient-to-br from-slate-900/60 via-purple-900/50 to-slate-900/80 z-0" />
