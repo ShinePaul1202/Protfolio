@@ -81,11 +81,20 @@ export default function App() {
   const handleEmailClick = (e) => {
     e.preventDefault();
     const email = portfolioData.contact.email;
-    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-    if (isMobile) {
-      window.location.href = `mailto:${email}`;
+    const gmailComposeUrl = `https://mail.google.com/mail/?view=cm&fs=1&to=${email}`;
+    const isAndroid = /android/i.test(navigator.userAgent);
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+
+    if (isAndroid) {
+      // Open Gmail app directly on Android, falls back to Gmail web compose if app not installed
+      window.location.href = `intent:#Intent;action=android.intent.action.SENDTO;data=${encodeURIComponent('mailto:' + email)};package=com.google.android.gm;S.browser_fallback_url=${encodeURIComponent(gmailComposeUrl)};end`;
+    } else if (isIOS) {
+      // Try Gmail app on iOS, fallback to mailto
+      window.location.href = `googlegmail:///co?to=${email}`;
+      setTimeout(() => { window.location.href = `mailto:${email}`; }, 500);
     } else {
-      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`, '_blank');
+      // Desktop - open Gmail web compose
+      window.open(gmailComposeUrl, '_blank');
     }
   };
 
