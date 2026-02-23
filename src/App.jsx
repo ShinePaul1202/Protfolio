@@ -78,6 +78,17 @@ export default function App() {
   const { scrollYProgress } = useScroll();
   const scaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
 
+  const handleEmailClick = (e) => {
+    e.preventDefault();
+    const email = portfolioData.contact.email;
+    const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
+    if (isMobile) {
+      window.location.href = `mailto:${email}`;
+    } else {
+      window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`, '_blank');
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-900 font-sans text-slate-100 selection:bg-purple-500 selection:text-white overflow-hidden relative">
       
@@ -392,11 +403,9 @@ export default function App() {
             <p className="text-slate-400 mt-2 text-sm">Open for Full-time & Internship opportunities.</p>
           </div>
           <div className="flex flex-wrap justify-center gap-4">
-             <Button variant="outline" className="border-slate-700 bg-transparent text-white hover:bg-white hover:text-black rounded-full h-auto py-2 sm:py-3" asChild>
-               <a href={`https://mail.google.com/mail/?view=cm&fs=1&to=${portfolioData.contact.email}`} target="_blank" rel="noopener noreferrer">
+             <Button variant="outline" className="border-slate-700 bg-transparent text-white hover:bg-white hover:text-black rounded-full h-auto py-2 sm:py-3" onClick={handleEmailClick}>
                  <Mail className="mr-2 w-4 h-4" /> 
                  <span className="hidden sm:inline">Email:</span> {portfolioData.contact.email}
-               </a>
              </Button>
              <Button variant="outline" className="border-slate-700 bg-transparent text-white hover:bg-white hover:text-black rounded-full h-auto py-2 sm:py-3" asChild>
                <a href="tel:+917306764280"><span className="mr-2">📞</span> +91 7306764280</a>
